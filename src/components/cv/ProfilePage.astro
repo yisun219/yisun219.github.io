@@ -2,7 +2,35 @@
 import Page from '@layouts/Page.astro';
 import CVSection from './CVSection.astro';
 import CVEntry from './CVEntry.astro';
-import type { ProfileSection } from '../../data/profile';
+import { withBase } from '@utils/base';
+import type { IconKey, ProfileSection } from '../../data/profile';
+import IconMedal from '~icons/fa-solid/medal';
+import IconAward from '~icons/fa-solid/award';
+import IconTrophy from '~icons/fa-solid/trophy';
+import IconLightbulb from '~icons/fa-solid/lightbulb';
+import IconPlane from '~icons/fa-solid/plane-departure';
+import IconMath from '~icons/fa-solid/square-root-alt';
+import IconGraduation from '~icons/fa-solid/graduation-cap';
+import IconStar from '~icons/fa-solid/star';
+import IconComputer from '~icons/fa-solid/desktop';
+import IconCircuit from '~icons/fa-solid/project-diagram';
+import IconChip from '~icons/fa-solid/microchip';
+import IconAntenna from '~icons/fa-solid/broadcast-tower';
+
+const ICONS = {
+  medal: IconMedal,
+  award: IconAward,
+  trophy: IconTrophy,
+  lightbulb: IconLightbulb,
+  plane: IconPlane,
+  math: IconMath,
+  graduation: IconGraduation,
+  star: IconStar,
+  computer: IconComputer,
+  circuit: IconCircuit,
+  chip: IconChip,
+  antenna: IconAntenna,
+} satisfies Record<IconKey, unknown>;
 
 interface Props {
   /** Page heading (lowercase, like the other nav pages). */
@@ -26,17 +54,43 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         sections.map((section) => (
           <CVSection title={section.title} id={slug(section.title)}>
             <ul class="card-text font-weight-light list-group list-group-flush">
-              {section.entries.map((e) => (
-                <CVEntry
-                  title={e.title}
-                  subtitle={e.subtitle}
-                  location={e.location}
-                  dates={e.dates}
-                  highlights={e.highlights}
-                  url={e.url}
-                  logo={e.logo}
-                />
-              ))}
+              {section.entries.map((e) => {
+                const Icon = e.icon ? ICONS[e.icon] : undefined;
+                return (
+                  <CVEntry
+                    title={e.title}
+                    subtitle={e.subtitle}
+                    location={e.location}
+                    dates={e.dates}
+                    highlights={e.highlights}
+                    url={e.url}
+                    logo={e.logo}
+                  >
+                    {Icon && <Icon slot="badge" />}
+                    {e.items && (
+                      <ul class="cv-icon-list ml-md-4 ml-1" slot="details">
+                        {e.items.map((it) => {
+                          const ItemIcon = it.icon ? ICONS[it.icon] : undefined;
+                          return (
+                            <li>
+                              {it.logo ? (
+                                <img class="cv-icon-list-logo" src={withBase(it.logo)} alt="" loading="lazy" />
+                              ) : (
+                                ItemIcon && (
+                                  <span class="cv-icon-list-mark" aria-hidden="true">
+                                    <ItemIcon />
+                                  </span>
+                                )
+                              )}
+                              <span set:html={it.text} />
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </CVEntry>
+                );
+              })}
             </ul>
           </CVSection>
         ))
@@ -79,6 +133,107 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     background: #fff;
     border-radius: 50%;
     padding: 2px;
+  }
+
+  /* Fixed-width left column so logos, icons and date badges share one centre line. */
+  .cv :global(.date-column) {
+    flex: 0 0 180px;
+    width: 180px;
+    max-width: 180px;
+  }
+
+  .cv :global(.date-column + .col-xs-10) {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cv :global(.date-column .table-cv) {
+    width: 100%;
+  }
+
+  .cv :global(.date-column td) {
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .cv :global(.date-column),
+    .cv :global(.date-column + .col-xs-10) {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  /* Award icon in a tinted disc, same footprint as a logo. */
+  .cv :global(.cv-icon) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 0.5rem;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--global-theme-color) 70%, #ffffff) 0%,
+      var(--global-theme-color) 55%,
+      color-mix(in srgb, var(--global-theme-color) 75%, #000000) 100%
+    );
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--global-theme-color) 16%, transparent),
+      0 6px 14px color-mix(in srgb, var(--global-theme-color) 30%, transparent);
+    font-size: 26px;
+  }
+
+  .cv :global(.cv-icon svg) {
+    width: 1em;
+    height: 1em;
+  }
+
+  /* One-per-line list with a small icon in front of each line. */
+  .cv :global(.cv-icon-list) {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.35rem 0 0 0;
+    font-size: 0.875rem;
+  }
+
+  .cv :global(.cv-icon-list li) {
+    color: var(--global-text-color);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .cv :global(.cv-icon-list-logo) {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px;
+  }
+
+  .cv :global(.cv-icon-list-mark) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: var(--global-theme-color);
+    background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
+    font-size: 13px;
+  }
+
+  .cv :global(.cv-icon-list-mark svg) {
+    width: 1em;
+    height: 1em;
   }
 
   /* Subtitle line (institution / issuer) reads lighter than the bold title. */

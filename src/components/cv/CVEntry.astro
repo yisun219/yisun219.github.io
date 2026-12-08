@@ -35,6 +35,17 @@ const { title, subtitle, location, dates, highlights = [], url, logo } = Astro.p
               </tr>
             )
           }
+          {
+            !logo && Astro.slots.has('badge') && (
+              <tr>
+                <td>
+                  <span class="cv-icon" aria-hidden="true">
+                    <slot name="badge" />
+                  </span>
+                </td>
+              </tr>
+            )
+          }
           <tr>
             <td>
               {
@@ -89,6 +100,7 @@ const { title, subtitle, location, dates, highlights = [], url, logo } = Astro.p
           </ul>
         )
       }
+      <slot name="details" />
     </div>
   </div>
 </li>

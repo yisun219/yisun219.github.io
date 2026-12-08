@@ -2,12 +2,14 @@
 import ProfilePhoto from '@components/about/ProfilePhoto.astro';
 import SocialLinks from '@components/SocialLinks.astro';
 import { site } from '@config/site';
+import { withBase } from '@utils/base';
 import Base from '@layouts/Base.astro';
 import { getAuthors, getBoolField, getEqualContrib, getTitle, getVenue, getYear, parseBibtex } from '@utils/bibtex';
 import { getCollection, render } from 'astro:content';
 
 import AboutContent from '../data/about.mdx';
 import bibRaw from '../data/papers.bib?raw';
+import { education } from '../data/profile';
 
 // Announcements
 const allAnnouncements = site.announcements.enabled
@@ -40,6 +42,7 @@ const selectedPapers = site.selectedPapers.enabled
 const renderedAnnouncements = await Promise.all(
   allAnnouncements.map(async (item) => ({ item, rendered: await render(item) })),
 );
+const educationEntries = education.flatMap((sec) => sec.entries);
 ---
 
 <Base isHome={true}>
@@ -84,68 +87,26 @@ const renderedAnnouncements = await Promise.all(
         )
       }
 
-      <!-- Announcements / News -->
-      {
-        site.announcements.enabled && allAnnouncements.length > 0 && (
-          <section class="mt-8">
-            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
-              <a href={`${site.base}/news/`} style="color: inherit; text-decoration: none;">
-                news
-              </a>
-            </h2>
-            <div class={site.announcements.scrollable ? 'scrollable-list' : ''}>
-              <table style="width: 100%; border-collapse: collapse;">
-                <tbody>
-                  {renderedAnnouncements.map(({ item, rendered: { Content } }) => (
-                    <tr style="border-bottom: 1px solid var(--global-divider-color);">
-                      <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
-                        {formatDate(item.data.date)}
-                      </td>
-                      <td style="padding: 0.5rem 0; font-size: 0.9rem; color: var(--global-text-color);">
-                        <Content />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )
-      }
-
-      <!-- Latest posts -->
-      {
-        site.latestPosts.enabled && allPosts.length > 0 && (
-          <section class="mt-8">
-            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
-              <a href={`${site.base}/blog/`} style="color: inherit; text-decoration: none;">
-                latest posts
-              </a>
-            </h2>
-            <div class={site.latestPosts.scrollable ? 'scrollable-list' : ''}>
-              <table style="width: 100%; border-collapse: collapse;">
-                <tbody>
-                  {allPosts.map((post) => (
-                    <tr style="border-bottom: 1px solid var(--global-divider-color);">
-                      <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
-                        {formatDate(post.data.date)}
-                      </td>
-                      <td style="padding: 0.5rem 0; font-size: 0.9rem;">
-                        <a
-                          href={`${site.base}/blog/${post.id}/`}
-                          style="color: var(--global-theme-color); text-decoration: none;"
-                        >
-                          {post.data.title}
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )
-      }
+      <!-- Education (compact; full version on /education/) -->
+      <section class="mt-8">
+        <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
+          <a href={`${site.base}/education/`} style="color: inherit; text-decoration: none;">
+            education
+          </a>
+        </h2>
+        <ul class="edu-list">
+          {educationEntries.map((e) => (
+            <li class="edu-item">
+              {e.logo ? <img class="edu-logo" src={withBase(e.logo)} alt="" loading="lazy" /> : <span class="edu-logo" />}
+              <div class="edu-text">
+                <div class="edu-title">{e.title}</div>
+                {e.subtitle && <div class="edu-sub" set:html={e.subtitle} />}
+              </div>
+              {e.dates && <span class="badge danger-color-dark text-uppercase edu-dates">{e.dates}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <!-- Selected publications -->
       {
@@ -216,11 +177,115 @@ const renderedAnnouncements = await Promise.all(
           </section>
         )
       }
+
+      <!-- Announcements / News -->
+      {
+        site.announcements.enabled && allAnnouncements.length > 0 && (
+          <section class="mt-8">
+            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
+              <a href={`${site.base}/news/`} style="color: inherit; text-decoration: none;">
+                news
+              </a>
+            </h2>
+            <div class={site.announcements.scrollable ? 'scrollable-list' : ''}>
+              <table style="width: 100%; border-collapse: collapse;">
+                <tbody>
+                  {renderedAnnouncements.map(({ item, rendered: { Content } }) => (
+                    <tr style="border-bottom: 1px solid var(--global-divider-color);">
+                      <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
+                        {formatDate(item.data.date)}
+                      </td>
+                      <td style="padding: 0.5rem 0; font-size: 0.9rem; color: var(--global-text-color);">
+                        <Content />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Latest posts -->
+      {
+        site.latestPosts.enabled && allPosts.length > 0 && (
+          <section class="mt-8">
+            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
+              <a href={`${site.base}/blog/`} style="color: inherit; text-decoration: none;">
+                latest posts
+              </a>
+            </h2>
+            <div class={site.latestPosts.scrollable ? 'scrollable-list' : ''}>
+              <table style="width: 100%; border-collapse: collapse;">
+                <tbody>
+                  {allPosts.map((post) => (
+                    <tr style="border-bottom: 1px solid var(--global-divider-color);">
+                      <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
+                        {formatDate(post.data.date)}
+                      </td>
+                      <td style="padding: 0.5rem 0; font-size: 0.9rem;">
+                        <a
+                          href={`${site.base}/blog/${post.id}/`}
+                          style="color: var(--global-theme-color); text-decoration: none;"
+                        >
+                          {post.data.title}
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )
+      }
     </article>
   </div>
 </Base>
 
 <style>
+  .edu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0 0;
+  }
+  .edu-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .edu-item:last-child {
+    border-bottom: 0;
+  }
+  .edu-logo {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 50%;
+    padding: 2px;
+  }
+  .edu-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .edu-title {
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+  .edu-sub {
+    color: var(--global-text-color-light);
+  }
+  .edu-dates {
+    flex: 0 0 auto;
+    font-size: 0.7rem;
+  }
   .clearfix::after {
     content: '';
     display: table;
