@@ -99,10 +99,7 @@ const educationEntries = education.flatMap((sec) => sec.entries);
             <li class="edu-item">
               {e.logo ? <img class="edu-logo" src={withBase(e.logo)} alt="" loading="lazy" /> : <span class="edu-logo" />}
               <div class="edu-text">
-                <div class="edu-title">
-                  {e.title}
-                  {e.tag && <span class="edu-tag">{e.tag}</span>}
-                </div>
+                <div class="edu-title">{e.title}</div>
                 {e.subtitle && <div class="edu-sub" set:html={e.subtitle} />}
               </div>
               {e.dates && <span class="badge danger-color-dark text-uppercase edu-dates">{e.dates}</span>}
@@ -281,17 +278,6 @@ const educationEntries = education.flatMap((sec) => sec.entries);
   .edu-title {
     font-weight: 600;
     color: var(--global-text-color);
-  }
-  .edu-tag {
-    display: inline-block;
-    margin-left: 0.5rem;
-    padding: 0.05rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    vertical-align: 0.1em;
-    color: var(--global-theme-color);
-    background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
   }
   .edu-sub {
     color: var(--global-text-color-light);
