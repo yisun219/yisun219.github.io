@@ -58,7 +58,7 @@ export const site = {
      */
     subtitle: `B.Eng. Student, <a href="https://www.scut.edu.cn/en/">South China University of Technology</a>
       &nbsp;·&nbsp;
-      Incoming Ph.D. Student, <a href="https://fact-lab.hkust.edu.hk/">HKUST FACT Lab</a>`,
+      Incoming Ph.D. Student, <a href="https://hkust.edu.hk/">HKUST</a>`,
 
     /**
      * Address block below profile photo.
