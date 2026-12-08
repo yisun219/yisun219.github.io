@@ -1,0 +1,5 @@
+# Co-author profile links. Format:
+# LastName:
+#   - firstname: ["First"]
+#     url: https://...
+{}

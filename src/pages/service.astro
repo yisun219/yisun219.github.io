@@ -1,0 +1,7 @@
+---
+import { site } from '@config/site';
+import ProfilePage from '../components/cv/ProfilePage.astro';
+import { service } from '../data/profile';
+---
+
+<ProfilePage title="service" description={`Leadership and service of ${site.author.name}`} sections={service} />

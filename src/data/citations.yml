@@ -1,0 +1,3 @@
+# Citation counts keyed by google_scholar_id in papers.bib.
+# Refreshed by: yarn citations:update (also runs before every build)
+{}

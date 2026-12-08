@@ -1,0 +1,56 @@
+% Publications. Custom fields (abbr, selected, preview, html, arxiv, code,
+% bibtex_show, ...) are documented in the as-folio README.
+
+@inproceedings{zhang2027transage,
+  abbr        = {ASPLOS},
+  title       = {TranSAGE: Automating Spatial Accelerator Generation for Large-Scale Transformer Models},
+  author      = {Zhang, Chi and Sun, Yi and Zhang, Weichuang and Chen, Quan and Zhao, Jieru},
+  booktitle   = {Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1},
+  series      = {ASPLOS '27},
+  year        = {2027},
+  month       = {apr},
+  pages       = {970--988},
+  publisher   = {ACM},
+  address     = {New York, NY, USA},
+  doi         = {10.1145/3845814.3850039},
+  html        = {https://dl.acm.org/doi/10.1145/3845814.3850039},
+  arxiv       = {2610.32279},
+  code        = {https://github.com/sjtu-zhao-lab/TranSAGE},
+  preview     = {transage_overview.png},
+  abstract    = {Large-scale Transformers have achieved remarkable success across NLP, computer vision, and robotics, but their growing computational and memory demands challenge efficient inference. Spatial accelerators offer advantages in on-chip bandwidth and energy efficiency, yet designing them for large models remains costly and time-consuming. Existing accelerator generators typically focus on single-operation support, overlooking the benefits of multi-operation pipelining, which limits throughput and energy efficiency. We propose TranSAGE, a compiler-based framework that jointly optimizes scheduling for large-scale Transformers under multi-operation pipelining and generates corresponding accelerator implementations. Our approach integrates a design space exploration (DSE) engine with multi-operation dataflow optimization and a dynamic programming-based graph partitioning algorithm to efficiently identify pipeline-friendly operation clusters and their optimal dataflow parameters. We further design spatial architecture primitives and lowering passes to automatically generate efficient RTL implementations. Evaluations on four representative LLMs demonstrate that TranSAGE achieves up to 2.41x higher throughput and 13.04x higher energy efficiency than commercial GPU/NPU baselines. Compared with state-of-the-art accelerator generators, TranSAGE achieves up to 11.33x higher throughput and 6.07x higher energy efficiency.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@article{sun2026tamer,
+  abbr        = {arXiv},
+  title       = {TAMER: Taming Write Amplification and Wear to Extend High-Bandwidth Flash Lifetime for LLM Serving},
+  author      = {Sun, Yi and Xu, Weikai and Zhong, Shuzhang and Fan, Xin and Liu, Qi and Zhao, Tongbin and Li, Meng and Xie, Yuan},
+  journal     = {arXiv preprint arXiv:2611.40457},
+  year        = {2026},
+  month       = {nov},
+  arxiv       = {2611.40457},
+  equal_contrib = {2},
+  annotation  = {* Equal contribution},
+  preview     = {tamer_positioning.png},
+  abstract    = {High-bandwidth flash (HBF) offers read bandwidth comparable to that of high-bandwidth memory at a much higher capacity, enough to hold the weights and the key-value (KV) cache of large language models (LLMs). However, flash wears out after a limited number of program/erase cycles, and HBF is integrated into the package and cannot be replaced, so wear leveling is essential for HBF-based LLM serving systems. Yet no existing HBF design provides it, and the device fails far earlier than its erase budget allows, because per-request KV eviction amplifies writes, block selection ignores erase counts, and the blocks that hold weights are never erased. To address these challenges, we propose TAMER, the first runtime-level wear-leveling framework for HBF without hardware flash translation layer, which requires no hardware modification, removes almost all write amplification with session packing and garbage collection, and evens out wear with wear-aware block selection. Moreover, TAMER introduces periodic weight-KV rotation to migrate static weights onto heavily worn blocks, allowing all blocks to evenly share the erase budget. Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5x to 123.1x with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure.},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@inproceedings{sun2025ttrans,
+  abbr        = {ICTA},
+  title       = {T-Trans DPD: TCN-Enhanced Transformer for Wideband Digital Predistortion of Power Amplifiers},
+  author      = {Sun, Yi and He, Sicheng and Yi, Xiang and Yao, Enyi},
+  booktitle   = {International Conference on Integrated Circuits, Technologies and Applications (ICTA)},
+  year        = {2025},
+  month       = {oct},
+  publisher   = {IEEE},
+  address     = {Macau, China},
+  doi         = {10.1109/ICTA68203.2025.11329613},
+  html        = {https://ieeexplore.ieee.org/document/11329613},
+  abstract    = {Digital predistortion is indispensable for linearizing RF power amplifiers, particularly in broadband applications. T-Trans DPD combines Transformer networks with temporal convolutional networks and achieves strong linearization performance on both digital and analog power amplifiers in the OpenDPD framework.},
+  preview     = {t_trans_tcn_block.png},
+  selected    = {true},
+  bibtex_show = {true}
+}

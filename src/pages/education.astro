@@ -1,0 +1,7 @@
+---
+import { site } from '@config/site';
+import ProfilePage from '../components/cv/ProfilePage.astro';
+import { education } from '../data/profile';
+---
+
+<ProfilePage title="education" description={`Education of ${site.author.name}`} sections={education} />

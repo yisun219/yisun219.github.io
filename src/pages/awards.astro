@@ -1,0 +1,7 @@
+---
+import { site } from '@config/site';
+import ProfilePage from '../components/cv/ProfilePage.astro';
+import { awards } from '../data/profile';
+---
+
+<ProfilePage title="awards" description={`Honors and awards of ${site.author.name}`} sections={awards} />

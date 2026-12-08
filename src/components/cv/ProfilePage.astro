@@ -1,0 +1,89 @@
+---
+import Page from '@layouts/Page.astro';
+import CVSection from './CVSection.astro';
+import CVEntry from './CVEntry.astro';
+import type { ProfileSection } from '../../data/profile';
+
+interface Props {
+  /** Page heading (lowercase, like the other nav pages). */
+  title: string;
+  /** Meta description. */
+  description: string;
+  sections: ProfileSection[];
+}
+
+const { title, description, sections } = Astro.props;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<Page title={title.charAt(0).toUpperCase() + title.slice(1)} description={description}>
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">{title}</h1>
+    </header>
+    <article class="cv">
+      {
+        sections.map((section) => (
+          <CVSection title={section.title} id={slug(section.title)}>
+            <ul class="card-text font-weight-light list-group list-group-flush">
+              {section.entries.map((e) => (
+                <CVEntry
+                  title={e.title}
+                  subtitle={e.subtitle}
+                  location={e.location}
+                  dates={e.dates}
+                  highlights={e.highlights}
+                  url={e.url}
+                  logo={e.logo}
+                />
+              ))}
+            </ul>
+          </CVSection>
+        ))
+      }
+    </article>
+  </div>
+</Page>
+
+<style>
+  .post-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    font-family: var(--font-sans);
+    margin-bottom: 0;
+  }
+
+  /* Long date ranges wrap inside the badge instead of overflowing the column. */
+  .cv :global(.badge) {
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .cv :global(.card-title) {
+    color: var(--global-theme-color);
+  }
+
+  /* Institution logo above the date badge. */
+  .cv :global(.cv-logo) {
+    display: block;
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    margin: 0 auto 0.5rem;
+    /* White disc so dark-blue emblems stay legible in dark mode. */
+    background: #fff;
+    border-radius: 50%;
+    padding: 2px;
+  }
+
+  /* Subtitle line (institution / issuer) reads lighter than the bold title. */
+  .cv :global(h6:not(.title)) {
+    font-weight: 400;
+    color: var(--global-text-color-light);
+  }
+</style>
