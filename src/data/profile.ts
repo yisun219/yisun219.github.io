@@ -15,6 +15,8 @@ export interface ProfileEntry {
   logo?: string;
   /** Icon shown in a tinted disc when there is no logo (see ProfilePage.astro). */
   icon?: IconKey;
+  /** Short tag shown next to the title in the homepage summary, e.g. 'Rank 1/95'. */
+  tag?: string;
   /** One line each, with a small icon in front (e.g. IEEE societies). */
   items?: { icon?: IconKey; logo?: string; text: string }[];
 }
@@ -167,6 +169,7 @@ export const education: ProfileSection[] = [
       },
       {
         title: 'B.Eng. in Microelectronic Science and Engineering',
+        tag: 'Rank 1/95',
         subtitle: '<a href="https://www.scut.edu.cn/en/" target="_blank" rel="noopener noreferrer">South China University of Technology</a>',
         location: 'Guangzhou, China',
         dates: '2023 – 2027',
